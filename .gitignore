@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# env & secrets
+.env
+*.pem
+
+# uploads
+server/uploads/
+
+# builds
+client/dist/
+
+# misc
+*.log
+.DS_Store
