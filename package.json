@@ -7,7 +7,7 @@
     "install-all": "cd server && npm install && cd ../client && npm install",
     "seed": "cd server && npm run seed",
     "dev": "concurrently -n server,client -c green,blue \"cd server && npm run dev\" \"cd client && npm run dev\"",
-    "build-client": "cd client && npm install && npm run build",
+    "build-client": "cd client && npm install --include=dev && npm run build",
     "render-build": "npm run build-client && cd server && npm install",
     "test": "cd server && npm test"
   },
