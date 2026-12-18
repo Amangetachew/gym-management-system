@@ -58,6 +58,19 @@ const { memberRouter: msgMemberRouter, trainerRouter: msgTrainerRouter } = requi
 app.use('/api/me/messages',       msgMemberRouter);
 app.use('/api/trainer/messages',  msgTrainerRouter);
 
+// In production, serve the built React client from the same origin so the app
+// runs under one URL and the client's relative `/api` calls work as-is.
+if (config.nodeEnv === 'production') {
+  const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
+  if (fs.existsSync(clientDist)) {
+    app.use(express.static(clientDist));
+    // SPA fallback for client-side routes (anything that isn't an API call).
+    app.get(/^\/(?!api).*/, (req, res) => {
+      res.sendFile(path.join(clientDist, 'index.html'));
+    });
+  }
+}
+
 app.use(notFound);
 app.use(errorHandler);
 
